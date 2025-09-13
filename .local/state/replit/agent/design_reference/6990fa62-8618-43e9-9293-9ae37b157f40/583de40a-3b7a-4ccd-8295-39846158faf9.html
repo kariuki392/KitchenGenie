@@ -1,0 +1,609 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CookSmart - Your Cooking Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4CAF50',
+                        secondary: '#FF9800',
+                        accent: '#2196F3',
+                        success: '#66BB6A',
+                        warning: '#FFA726',
+                        error: '#F44336'
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="font-inter bg-gray-50 text-gray-800">
+    <!-- @COMPONENT: Header -->
+    <header class="bg-white shadow-sm border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-utensils text-primary text-2xl mr-3"></i>
+                    <h1 class="text-2xl font-bold text-gray-900">CookSmart</h1>
+                </div>
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="text-primary font-medium">My Kitchen</a>
+                    <a href="#" class="text-gray-600 hover:text-gray-900">Recipes</a>
+                    <a href="#" class="text-gray-600 hover:text-gray-900">Favorites</a>
+                    <a href="#" class="text-gray-600 hover:text-gray-900">Shopping List</a>
+                </nav>
+                <button class="md:hidden p-2 rounded-md text-gray-600 hover:text-gray-900 hover:bg-gray-100">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- @COMPONENT: IngredientPanel -->
+            <div class="lg:col-span-1">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-refrigerator text-primary mr-2"></i>
+                        My Kitchen
+                    </h2>
+                    
+                    <!-- Ingredient Input -->
+                    <div class="mb-6">
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                placeholder="Add ingredients (e.g., chicken, tomatoes)"
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent"
+                                data-implementation="Autocomplete functionality with common ingredients database"
+                            >
+                            <button class="absolute right-2 top-2 p-2 text-primary hover:bg-primary hover:text-white rounded-md transition-colors">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Current Ingredients -->
+                    <div class="mb-4">
+                        <h3 class="text-sm font-medium text-gray-700 mb-3">Current Ingredients</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <!-- @MAP: ingredients.map(ingredient => ( -->
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-primary/10 text-primary border border-primary/20" data-mock="true">
+                                Chicken Breast
+                                <button class="ml-2 text-primary/70 hover:text-error" data-event="click:removeIngredient">
+                                    <i class="fas fa-times text-xs"></i>
+                                </button>
+                            </span>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-primary/10 text-primary border border-primary/20" data-mock="true">
+                                Tomatoes
+                                <button class="ml-2 text-primary/70 hover:text-error">
+                                    <i class="fas fa-times text-xs"></i>
+                                </button>
+                            </span>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-primary/10 text-primary border border-primary/20" data-mock="true">
+                                Garlic
+                                <button class="ml-2 text-primary/70 hover:text-error">
+                                    <i class="fas fa-times text-xs"></i>
+                                </button>
+                            </span>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-primary/10 text-primary border border-primary/20" data-mock="true">
+                                Rice
+                                <button class="ml-2 text-primary/70 hover:text-error">
+                                    <i class="fas fa-times text-xs"></i>
+                                </button>
+                            </span>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-primary/10 text-primary border border-primary/20" data-mock="true">
+                                Bell Peppers
+                                <button class="ml-2 text-primary/70 hover:text-error">
+                                    <i class="fas fa-times text-xs"></i>
+                                </button>
+                            </span>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+
+                    <!-- Quick Add Categories -->
+                    <div>
+                        <h3 class="text-sm font-medium text-gray-700 mb-3">Quick Add</h3>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button class="flex items-center justify-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-sm text-gray-700 transition-colors" data-implementation="Show vegetables category">
+                                <i class="fas fa-carrot text-secondary mr-2"></i>
+                                Vegetables
+                            </button>
+                            <button class="flex items-center justify-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-sm text-gray-700 transition-colors">
+                                <i class="fas fa-drumstick-bite text-secondary mr-2"></i>
+                                Proteins
+                            </button>
+                            <button class="flex items-center justify-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-sm text-gray-700 transition-colors">
+                                <i class="fas fa-bread-slice text-secondary mr-2"></i>
+                                Grains
+                            </button>
+                            <button class="flex items-center justify-center px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg text-sm text-gray-700 transition-colors">
+                                <i class="fas fa-cheese text-secondary mr-2"></i>
+                                Dairy
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shopping List -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 mt-6">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-4 flex items-center">
+                        <i class="fas fa-shopping-cart text-secondary mr-2"></i>
+                        Shopping List
+                    </h2>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg" data-mock="true">
+                            <span class="text-sm text-gray-700">Olive Oil</span>
+                            <button class="text-success hover:text-success/70">
+                                <i class="fas fa-check text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg" data-mock="true">
+                            <span class="text-sm text-gray-700">Onions</span>
+                            <button class="text-success hover:text-success/70">
+                                <i class="fas fa-check text-sm"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center justify-between p-2 bg-gray-50 rounded-lg" data-mock="true">
+                            <span class="text-sm text-gray-700">Basil</span>
+                            <button class="text-success hover:text-success/70">
+                                <i class="fas fa-check text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button class="w-full mt-4 px-4 py-2 bg-secondary text-white rounded-lg hover:bg-secondary/90 transition-colors">
+                        <i class="fas fa-share mr-2"></i>
+                        Share List
+                    </button>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: IngredientPanel -->
+
+            <!-- @COMPONENT: RecipeResults -->
+            <div class="lg:col-span-2">
+                <!-- Filters -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-4 mb-6">
+                    <div class="flex flex-wrap gap-4 items-center">
+                        <div class="flex items-center space-x-2">
+                            <label class="text-sm font-medium text-gray-700">Cuisine:</label>
+                            <select class="px-3 py-1 border border-gray-300 rounded-md text-sm focus:ring-1 focus:ring-primary">
+                                <option>All</option>
+                                <option>Italian</option>
+                                <option>Asian</option>
+                                <option>Mexican</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <label class="text-sm font-medium text-gray-700">Time:</label>
+                            <select class="px-3 py-1 border border-gray-300 rounded-md text-sm focus:ring-1 focus:ring-primary">
+                                <option>Any</option>
+                                <option>Under 30 min</option>
+                                <option>30-60 min</option>
+                                <option>1+ hours</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <label class="text-sm font-medium text-gray-700">Diet:</label>
+                            <select class="px-3 py-1 border border-gray-300 rounded-md text-sm focus:ring-1 focus:ring-primary">
+                                <option>Any</option>
+                                <option>Vegetarian</option>
+                                <option>Vegan</option>
+                                <option>Gluten-Free</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recipe Cards -->
+                <div class="space-y-6">
+                    <h2 class="text-2xl font-semibold text-gray-900">Recommended Recipes</h2>
+                    
+                    <!-- @MAP: recipes.map(recipe => ( -->
+                    <!-- Recipe Card 1 - High Match -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden" data-mock="true">
+                        <div class="md:flex">
+                            <!-- Recipe Image of delicious chicken and vegetable stir-fry in a wok -->
+                            <div class="md:w-1/3">
+                                <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Chicken and vegetable stir-fry" class="w-full h-48 md:h-full object-cover">
+                            </div>
+                            <div class="p-6 md:w-2/3">
+                                <div class="flex items-start justify-between mb-2">
+                                    <h3 class="text-xl font-semibold text-gray-900">Chicken & Vegetable Stir Fry</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-success/10 text-success border border-success/20">
+                                            <i class="fas fa-check-circle mr-1"></i>
+                                            95% Match
+                                        </span>
+                                        <button class="text-gray-400 hover:text-error transition-colors" data-implementation="Toggle favorite status">
+                                            <i class="far fa-heart text-lg"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4 text-sm text-gray-600 mb-3">
+                                    <span class="flex items-center">
+                                        <i class="fas fa-clock mr-1"></i>
+                                        25 mins
+                                    </span>
+                                    <span class="flex items-center">
+                                        <i class="fas fa-users mr-1"></i>
+                                        4 servings
+                                    </span>
+                                    <span class="flex items-center">
+                                        <i class="fas fa-signal mr-1"></i>
+                                        Easy
+                                    </span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-warning mr-1"></i>
+                                        <span>4.8</span>
+                                    </div>
+                                </div>
+
+                                <p class="text-gray-600 text-sm mb-3" data-mock="true">A quick and healthy stir-fry using fresh vegetables and tender chicken, perfect for weeknight dinners.</p>
+
+                                <div class="mb-4">
+                                    <h4 class="text-sm font-medium text-gray-700 mb-2">You have:</h4>
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-success/10 text-success" data-mock="true">Chicken</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-success/10 text-success" data-mock="true">Bell Peppers</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-success/10 text-success" data-mock="true">Garlic</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-warning/10 text-warning" data-mock="true">Soy Sauce</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">Missing 1 ingredient • Add to shopping list</p>
+                                </div>
+
+                                <div class="flex space-x-3">
+                                    <button class="flex-1 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors" data-implementation="Open recipe details modal">
+                                        View Recipe
+                                    </button>
+                                    <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors" data-implementation="Add missing ingredients to shopping list">
+                                        <i class="fas fa-plus mr-1"></i>
+                                        Add to List
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe Card 2 - Medium Match -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden" data-mock="true">
+                        <div class="md:flex">
+                            <!-- Fresh tomato and basil pasta dish with parmesan cheese -->
+                            <div class="md:w-1/3">
+                                <img src="https://pixabay.com/get/g194ef8c25ad67c41f5b2b60e6a24704e91cefe1ba5116066be5a4570e2acf9896e37ce191cf0b16a2c23e543e929edab2e4972c125504222b5e754dc4fb38760_1280.jpg" alt="Tomato basil pasta" class="w-full h-48 md:h-full object-cover">
+                            </div>
+                            <div class="p-6 md:w-2/3">
+                                <div class="flex items-start justify-between mb-2">
+                                    <h3 class="text-xl font-semibold text-gray-900">Tomato Basil Pasta</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-warning/10 text-warning border border-warning/20">
+                                            <i class="fas fa-exclamation-circle mr-1"></i>
+                                            70% Match
+                                        </span>
+                                        <button class="text-error hover:text-error/70 transition-colors">
+                                            <i class="fas fa-heart text-lg"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4 text-sm text-gray-600 mb-3">
+                                    <span class="flex items-center">
+                                        <i class="fas fa-clock mr-1"></i>
+                                        20 mins
+                                    </span>
+                                    <span class="flex items-center">
+                                        <i class="fas fa-users mr-1"></i>
+                                        2 servings
+                                    </span>
+                                    <span class="flex items-center">
+                                        <i class="fas fa-signal mr-1"></i>
+                                        Easy
+                                    </span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-warning mr-1"></i>
+                                        <span>4.6</span>
+                                    </div>
+                                </div>
+
+                                <p class="text-gray-600 text-sm mb-3" data-mock="true">Classic Italian comfort food with fresh tomatoes, aromatic basil, and al dente pasta.</p>
+
+                                <div class="mb-4">
+                                    <h4 class="text-sm font-medium text-gray-700 mb-2">You have:</h4>
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-success/10 text-success" data-mock="true">Tomatoes</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-success/10 text-success" data-mock="true">Garlic</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-warning/10 text-warning" data-mock="true">Pasta</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-warning/10 text-warning" data-mock="true">Basil</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-warning/10 text-warning" data-mock="true">Parmesan</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">Missing 3 ingredients • Add to shopping list</p>
+                                </div>
+
+                                <div class="flex space-x-3">
+                                    <button class="flex-1 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                                        View Recipe
+                                    </button>
+                                    <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                                        <i class="fas fa-plus mr-1"></i>
+                                        Add to List
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recipe Card 3 - Lower Match -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden" data-mock="true">
+                        <div class="md:flex">
+                            <!-- Colorful chicken fried rice with vegetables and soy sauce -->
+                            <div class="md:w-1/3">
+                                <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Chicken fried rice" class="w-full h-48 md:h-full object-cover">
+                            </div>
+                            <div class="p-6 md:w-2/3">
+                                <div class="flex items-start justify-between mb-2">
+                                    <h3 class="text-xl font-semibold text-gray-900">Chicken Fried Rice</h3>
+                                    <div class="flex items-center space-x-2">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-warning/10 text-warning border border-warning/20">
+                                            <i class="fas fa-exclamation-circle mr-1"></i>
+                                            65% Match
+                                        </span>
+                                        <button class="text-gray-400 hover:text-error transition-colors">
+                                            <i class="far fa-heart text-lg"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex items-center space-x-4 text-sm text-gray-600 mb-3">
+                                    <span class="flex items-center">
+                                        <i class="fas fa-clock mr-1"></i>
+                                        30 mins
+                                    </span>
+                                    <span class="flex items-center">
+                                        <i class="fas fa-users mr-1"></i>
+                                        4 servings
+                                    </span>
+                                    <span class="flex items-center">
+                                        <i class="fas fa-signal mr-1"></i>
+                                        Medium
+                                    </span>
+                                    <div class="flex items-center">
+                                        <i class="fas fa-star text-warning mr-1"></i>
+                                        <span>4.4</span>
+                                    </div>
+                                </div>
+
+                                <p class="text-gray-600 text-sm mb-3" data-mock="true">A satisfying one-pan meal with fluffy rice, tender chicken, and colorful vegetables.</p>
+
+                                <div class="mb-4">
+                                    <h4 class="text-sm font-medium text-gray-700 mb-2">You have:</h4>
+                                    <div class="flex flex-wrap gap-1">
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-success/10 text-success" data-mock="true">Chicken</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-success/10 text-success" data-mock="true">Rice</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-success/10 text-success" data-mock="true">Garlic</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-warning/10 text-warning" data-mock="true">Eggs</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-warning/10 text-warning" data-mock="true">Green Onions</span>
+                                        <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-warning/10 text-warning" data-mock="true">Soy Sauce</span>
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-1">Missing 3 ingredients • Add to shopping list</p>
+                                </div>
+
+                                <div class="flex space-x-3">
+                                    <button class="flex-1 px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                                        View Recipe
+                                    </button>
+                                    <button class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                                        <i class="fas fa-plus mr-1"></i>
+                                        Add to List
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+
+                <!-- Load More -->
+                <div class="text-center mt-8">
+                    <button class="px-6 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                        <i class="fas fa-plus mr-2"></i>
+                        Load More Recipes
+                    </button>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: RecipeResults -->
+        </div>
+    </div>
+
+    <!-- @COMPONENT: RecipeModal -->
+    <div id="recipeModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50 p-4" data-implementation="Modal for detailed recipe view">
+        <div class="bg-white rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white border-b border-gray-200 p-6 flex items-center justify-between">
+                <h2 class="text-2xl font-bold text-gray-900" data-bind="recipe.title">Chicken & Vegetable Stir Fry</h2>
+                <button class="text-gray-400 hover:text-gray-600" onclick="closeRecipeModal()">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Recipe Info -->
+                    <div>
+                        <!-- Delicious stir-fry with colorful vegetables and chicken in a wok -->
+                        <img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600" alt="Chicken stir fry" class="w-full h-64 object-cover rounded-xl mb-6">
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                <i class="fas fa-clock text-primary text-xl mb-2"></i>
+                                <p class="font-medium">25 mins</p>
+                                <p class="text-sm text-gray-600">Cook Time</p>
+                            </div>
+                            <div class="text-center p-4 bg-gray-50 rounded-lg">
+                                <i class="fas fa-users text-primary text-xl mb-2"></i>
+                                <p class="font-medium">4 servings</p>
+                                <p class="text-sm text-gray-600">Servings</p>
+                            </div>
+                        </div>
+
+                        <!-- Ingredients -->
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Ingredients</h3>
+                        <div class="space-y-2 mb-6">
+                            <!-- @MAP: ingredients.map(ingredient => ( -->
+                            <div class="flex items-center justify-between p-2 border border-gray-200 rounded-lg" data-mock="true">
+                                <span class="text-gray-700">2 lbs Chicken Breast, sliced</span>
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-success/10 text-success">Have</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2 border border-gray-200 rounded-lg" data-mock="true">
+                                <span class="text-gray-700">2 Bell Peppers, sliced</span>
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-success/10 text-success">Have</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2 border border-gray-200 rounded-lg" data-mock="true">
+                                <span class="text-gray-700">3 cloves Garlic, minced</span>
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-success/10 text-success">Have</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2 border border-gray-200 rounded-lg" data-mock="true">
+                                <span class="text-gray-700">2 tbsp Soy Sauce</span>
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-warning/10 text-warning">Need</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2 border border-gray-200 rounded-lg" data-mock="true">
+                                <span class="text-gray-700">1 tbsp Vegetable Oil</span>
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs bg-warning/10 text-warning">Need</span>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+
+                        <button class="w-full px-4 py-2 border border-secondary text-secondary rounded-lg hover:bg-secondary hover:text-white transition-colors">
+                            <i class="fas fa-cart-plus mr-2"></i>
+                            Add Missing to Shopping List
+                        </button>
+                    </div>
+
+                    <!-- Instructions -->
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-900 mb-4">Instructions</h3>
+                        <div class="space-y-4">
+                            <!-- @MAP: instructions.map((step, index) => ( -->
+                            <div class="flex" data-mock="true">
+                                <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-medium mr-4">
+                                    1
+                                </div>
+                                <div>
+                                    <p class="text-gray-700">Heat oil in a large wok or skillet over medium-high heat.</p>
+                                </div>
+                            </div>
+                            <div class="flex" data-mock="true">
+                                <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-medium mr-4">
+                                    2
+                                </div>
+                                <div>
+                                    <p class="text-gray-700">Add chicken and cook for 5-7 minutes until browned and cooked through.</p>
+                                </div>
+                            </div>
+                            <div class="flex" data-mock="true">
+                                <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-medium mr-4">
+                                    3
+                                </div>
+                                <div>
+                                    <p class="text-gray-700">Add garlic and bell peppers. Stir-fry for 3-4 minutes until peppers are tender-crisp.</p>
+                                </div>
+                            </div>
+                            <div class="flex" data-mock="true">
+                                <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-medium mr-4">
+                                    4
+                                </div>
+                                <div>
+                                    <p class="text-gray-700">Add soy sauce and toss everything together. Cook for another 1-2 minutes.</p>
+                                </div>
+                            </div>
+                            <div class="flex" data-mock="true">
+                                <div class="flex-shrink-0 w-8 h-8 bg-primary text-white rounded-full flex items-center justify-center text-sm font-medium mr-4">
+                                    5
+                                </div>
+                                <div>
+                                    <p class="text-gray-700">Serve immediately over rice or noodles. Enjoy!</p>
+                                </div>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+
+                        <!-- Recipe Actions -->
+                        <div class="mt-8 space-y-3">
+                            <button class="w-full px-4 py-3 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                                <i class="fas fa-heart mr-2"></i>
+                                Save to Favorites
+                            </button>
+                            <button class="w-full px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                                <i class="fas fa-share mr-2"></i>
+                                Share Recipe
+                            </button>
+                        </div>
+
+                        <!-- Nutrition Info -->
+                        <div class="mt-6 p-4 bg-gray-50 rounded-lg">
+                            <h4 class="font-medium text-gray-900 mb-2">Nutrition (per serving)</h4>
+                            <div class="grid grid-cols-2 gap-2 text-sm text-gray-600" data-mock="true">
+                                <div>Calories: 285</div>
+                                <div>Protein: 32g</div>
+                                <div>Carbs: 12g</div>
+                                <div>Fat: 12g</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: RecipeModal -->
+
+    <script>
+        (function() {
+            // TODO: Implement ingredient management functionality
+            
+            // TODO: Implement recipe matching algorithm
+            
+            // TODO: Implement shopping list management
+            
+            // Basic modal functionality for demo
+            function openRecipeModal() {
+                document.getElementById('recipeModal').style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeRecipeModal() {
+                document.getElementById('recipeModal').style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+            
+            // Add event listeners for recipe cards
+            document.querySelectorAll('[data-implementation*="Open recipe details"]').forEach(button => {
+                button.addEventListener('click', openRecipeModal);
+            });
+            
+            // Make closeRecipeModal globally available
+            window.closeRecipeModal = closeRecipeModal;
+            
+            // TODO: Implement responsive navigation for mobile
+            
+            // TODO: Implement autocomplete for ingredient input
+            
+            // TODO: Implement filter functionality for recipes
+            
+            // TODO: Implement favorite toggle functionality
+        })();
+    </script>
+</body>
+</html>
